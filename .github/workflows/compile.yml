@@ -88,7 +88,8 @@ jobs:
               *servo*) $CLI lib install "Servo" || true; return 0 ;;
               *stepper*) $CLI lib install "Stepper" || true; return 0 ;;
               *accel*) $CLI lib install "AccelStepper" || true; return 0 ;;
-              *liquidcrystal*) $CLI lib install "LiquidCrystal I2C" || true; return 0 ;;
+              *liquidcrystal*i2c*|*liquidcrystal_i2c*) $CLI lib install "LiquidCrystal I2C" || true; return 0 ;;
+              *liquidcrystal*) $CLI lib install "LiquidCrystal" || true; return 0 ;;
               *onewire*) $CLI lib install "OneWire" || true; return 0 ;;
               *dallas*) $CLI lib install "DallasTemperature" || true; return 0 ;;
               *hx711*) $CLI lib install "HX711 Arduino Library" || true; return 0 ;;
