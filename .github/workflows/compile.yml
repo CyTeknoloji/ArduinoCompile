@@ -95,7 +95,9 @@ jobs:
               *hx711*) $CLI lib install "HX711 Arduino Library" || true; return 0 ;;
               *irremote*) $CLI lib install "IRremote" || true; return 0 ;;
               *keypad*) $CLI lib install "Keypad" || true; return 0 ;;
-              *arduinojson*) $CLI lib install "ArduinoJson" || true; return 0 ;;
+              # DynamicJsonDocument / StaticJsonDocument require ArduinoJson 6.x
+              *arduinojson@*) $CLI lib install "$trim_lib" || true; return 0 ;;
+              *arduinojson*) $CLI lib install "ArduinoJson@6.21.5" || true; return 0 ;;
               *pubsub*) $CLI lib install "PubSubClient" || true; return 0 ;;
               *pulse*) $CLI lib install "PulseSensor Playground" || true; return 0 ;;
               *touchscreen*) $CLI lib install "TouchScreen" || true; return 0 ;;
