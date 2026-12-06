@@ -63,6 +63,8 @@ jobs:
           $CLI core update-index
           $CLI core install arduino:avr
 
+                    ${CLI:-./bin/arduino-cli} lib update-index || true
+
           echo "Uygulamadan gelen kutuphane listesi: [${LIBS:-bos}]"
 
           install_one() {
